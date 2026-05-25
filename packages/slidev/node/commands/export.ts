@@ -303,6 +303,9 @@ export async function exportSlides({
         await element.evaluate(node => node.style.display = 'none')
       }
     }
+    // Wait for fonts to finish loading before taking a screenshot.
+    // `networkidle` alone does not guarantee web fonts are applied.
+    await page.evaluate(() => document.fonts.ready)
     // Wait for the given time
     if (wait)
       await page.waitForTimeout(wait)
